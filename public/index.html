@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="Crea códigos QR estáticos y dinámicos para enlaces, menús, archivos, texto y redes Wi-Fi.">
+    <title>QR Studio — Crea y actualiza tus códigos QR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=6">
+  </head>
+  <body>
+    <main class="layout">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="QR Studio, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M4 4h10v10H4zM7 7v4h4V7zM18 4h10v10H18zM21 7v4h4V7zM4 18h10v10H4zM7 21v4h4v-4zM18 18h4v4h-4zM24 18h4v4h-4zM18 24h4v4h-4zM24 24h4v4h-4z"/></svg>
+          </span>
+          <span>qr<span class="brand-light">studio</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Sin registro · Estáticos y dinámicos</span>
+      </header>
+
+      <section class="intro">
+        <span class="eyebrow"><span class="sparkle">✳</span> TU IDEA, EN UN CÓDIGO</span>
+        <h1>Todo se comparte<br>mejor con un <span>QR.</span></h1>
+        <p>Enlaces, menús en PDF, Wi-Fi y más. Actualiza el contenido cuando quieras sin reimprimir el QR.</p>
+      </section>
+
+      <section class="workspace" aria-label="Generador de códigos QR">
+        <div class="editor card">
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2>¿Qué quieres compartir?</h2>
+              <p>Elige un tipo y crea un código QR nuevo al instante.</p>
+            </div>
+          </div>
+
+          <div class="type-tabs" role="tablist" aria-label="Tipo de contenido">
+            <button class="type-tab active" id="tab-link" type="button" role="tab" aria-selected="true" data-mode="link">
+              <span aria-hidden="true">↗</span> Enlace
+            </button>
+            <button class="type-tab" id="tab-text" type="button" role="tab" aria-selected="false" data-mode="text">
+              <span aria-hidden="true">T</span> Texto
+            </button>
+            <button class="type-tab" id="tab-wifi" type="button" role="tab" aria-selected="false" data-mode="wifi">
+              <span aria-hidden="true">⌁</span> Wi-Fi
+            </button>
+            <button class="type-tab" id="tab-file" type="button" role="tab" aria-selected="false" data-mode="file">
+              <span aria-hidden="true">↑</span> Archivo
+            </button>
+          </div>
+
+          <form id="qr-form">
+            <div class="mode-panel" data-panel="link">
+              <label for="link-input">Enlace de destino</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">↗</span>
+                <input id="link-input" type="url" placeholder="https://ejemplo.com/menu" autocomplete="url" required>
+              </div>
+              <p class="field-hint">Pega la dirección web que quieres abrir al escanear.</p>
+            </div>
+
+            <div class="mode-panel hidden" data-panel="text" hidden>
+              <label for="text-input">Tu mensaje</label>
+              <textarea id="text-input" rows="4" maxlength="1800" placeholder="Escribe aquí lo que quieras compartir..." disabled></textarea>
+              <p class="field-hint">Hasta 1.800 caracteres. Se codifica directamente dentro del QR.</p>
+            </div>
+
+            <div class="mode-panel hidden" data-panel="wifi" hidden>
+              <label for="wifi-name">Nombre de la red</label>
+              <input id="wifi-name" type="text" maxlength="100" placeholder="Mi Wi-Fi" disabled>
+              <label for="wifi-password" class="spaced-label">Contraseña</label>
+              <input id="wifi-password" type="password" maxlength="100" placeholder="Contraseña de la red" disabled>
+              <label for="wifi-security" class="spaced-label">Seguridad</label>
+              <select id="wifi-security" disabled>
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">Sin contraseña</option>
+              </select>
+              <label class="checkbox-label"><input id="wifi-hidden" type="checkbox" disabled> La red está oculta</label>
+            </div>
+
+            <div class="mode-panel hidden" data-panel="file" hidden>
+              <label>Foto, PDF o archivo</label>
+              <label class="dropzone" for="file-input" id="dropzone">
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span class="dropzone-title" id="file-label">Haz clic para elegir un archivo</span>
+                <span class="dropzone-hint">Menús PDF, imágenes o documentos · máximo 15 MB</span>
+                <input id="file-input" type="file" disabled>
+              </label>
+              <p class="field-hint">Se almacenará en un bucket público para que cualquiera que escanee pueda abrirlo.</p>
+            </div>
+
+            <div class="dynamic-option" id="dynamic-option">
+              <label class="dynamic-toggle" for="dynamic-checkbox">
+                <input id="dynamic-checkbox" type="checkbox" checked>
+                <span class="dynamic-toggle-copy">
+                  <strong>QR dinámico (editable sin cambiar el QR)</strong>
+                  <span>Ideal para menús o cartas: podrás cambiar el archivo o enlace después conservando el mismo QR impreso.</span>
+                </span>
+              </label>
+              <div class="dynamic-fields" id="dynamic-fields">
+                <label for="dynamic-title">Nombre para identificarlo <span class="optional-tag">(opcional)</span></label>
+                <input id="dynamic-title" type="text" maxlength="80" placeholder="Ej. Menú Restaurante Centro">
+              </div>
+            </div>
+
+            <button id="generate-button" class="primary-button" type="submit">
+              <span>Generar nuevo código QR</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+          <div class="privacy-note"><span aria-hidden="true">♧</span> Sin cuentas obligatorias: tus QRs editables se guardan en este navegador y te damos un link privado de respaldo</div>
+        </div>
+
+        <aside class="preview-card card" aria-label="Vista previa del código QR">
+          <div class="section-heading preview-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h2 id="preview-title">Tu código QR</h2>
+              <p id="preview-subtitle">La vista previa aparecerá aquí.</p>
+            </div>
+          </div>
+          <div class="qr-stage" id="qr-stage">
+            <div class="qr-placeholder" id="qr-placeholder">
+              <span class="placeholder-corner corner-tl"></span>
+              <span class="placeholder-corner corner-tr"></span>
+              <span class="placeholder-corner corner-bl"></span>
+              <span class="placeholder-corner corner-br"></span>
+              <span class="placeholder-symbol">⌗</span>
+              <span>Tu QR aparecerá aquí</span>
+            </div>
+            <canvas id="qr-canvas" width="240" height="240" aria-label="Código QR generado" hidden></canvas>
+          </div>
+          <p class="preview-caption" id="preview-caption">Personalizado para escanear fácilmente</p>
+          <a class="shared-link hidden" id="shared-link" target="_blank" rel="noopener noreferrer" hidden></a>
+
+          <div class="edit-backup-box hidden" id="edit-backup-box" hidden>
+            <div class="edit-backup-header">
+              <span class="badge-dynamic">QR Editable</span>
+              <button type="button" class="text-action-btn" id="copy-manage-link-btn">Copiar link privado de edición</button>
+            </div>
+            <p>Guarda ese link privado si quieres actualizar este QR desde otro dispositivo.</p>
+          </div>
+
+          <button id="download-button" class="download-button" type="button" disabled>
+            <span aria-hidden="true">↓</span> Descargar PNG
+          </button>
+          <span class="download-hint">Alta resolución · Listo para imprimir</span>
+        </aside>
+      </section>
+
+      <section class="saved-section card" aria-label="Mis códigos QR editables">
+        <div class="saved-header">
+          <div class="section-heading">
+            <span class="step-number">03</span>
+            <div>
+              <h2>Mis códigos QR editables</h2>
+              <p>Actualiza el archivo o enlace de un QR existente sin volver a imprimirlo.</p>
+            </div>
+          </div>
+          <button type="button" class="secondary-button" id="toggle-import-btn">Importar con link o clave</button>
+        </div>
+
+        <form id="import-form" class="import-box hidden" hidden>
+          <label for="import-input">Pega el link privado de edición o el formato <code>slug:clave</code></label>
+          <div class="import-row">
+            <input id="import-input" type="text" placeholder="https://.../&#35;edit=ab12cd34:ed_..." required>
+            <button type="submit" class="primary-button compact-button">Vincular QR</button>
+          </div>
+          <p class="field-hint" id="import-feedback"></p>
+        </form>
+
+        <div id="edit-panel" class="edit-panel hidden" hidden>
+          <div class="edit-panel-top">
+            <div>
+              <span class="badge-dynamic">Editando destino sin cambiar el QR</span>
+              <h3 id="edit-panel-heading">Actualizar contenido</h3>
+              <p id="edit-panel-shorturl" class="edit-shorturl"></p>
+            </div>
+            <button type="button" class="close-btn" id="cancel-edit-btn" aria-label="Cerrar edición">✕</button>
+          </div>
+
+          <form id="update-qr-form">
+            <label for="update-title">Nombre identificativo</label>
+            <input id="update-title" type="text" maxlength="80" placeholder="Ej. Menú Restaurante">
+
+            <div class="update-type-switch" role="tablist" aria-label="Nuevo tipo de destino">
+              <button type="button" class="mini-tab active" data-update-mode="file" id="update-tab-file">Subir nuevo archivo (PDF/Foto)</button>
+              <button type="button" class="mini-tab" data-update-mode="link" id="update-tab-link">Apuntar a un enlace web</button>
+            </div>
+
+            <div id="update-file-group" class="update-group">
+              <label for="update-file-input">Nuevo archivo (reemplazará al anterior automáticamente)</label>
+              <input id="update-file-input" type="file">
+            </div>
+
+            <div id="update-link-group" class="update-group hidden" hidden>
+              <label for="update-link-input">Nuevo enlace de destino</label>
+              <input id="update-link-input" type="url" placeholder="https://ejemplo.com/menu-actualizado">
+            </div>
+
+            <div class="edit-actions">
+              <button type="submit" class="primary-button compact-button" id="save-update-btn">Guardar cambios (mismo QR)</button>
+              <span id="update-status" class="status-message"></span>
+            </div>
+          </form>
+        </div>
+
+        <div id="saved-empty" class="saved-empty">
+          Todavía no tienes códigos QR editables guardados en este navegador. Crea uno arriba marcando <strong>QR dinámico</strong>.
+        </div>
+        <div id="saved-list" class="saved-list" hidden></div>
+      </section>
+
+      <footer class="footer"><span>Hecho para compartir ✳</span><span>Rápido, simple y reutilizable</span></footer>
+    </main>
+    <script src="/app.js?v=5" defer></script>
+  </body>
+</html>
