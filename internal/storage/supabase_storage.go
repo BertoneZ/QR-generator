@@ -84,7 +84,7 @@ func (s *SupabaseStorage) Upload(ctx context.Context, filename string, content [
 	req.Header.Set("Authorization", "Bearer "+s.serviceRoleKey)
 	req.Header.Set("apikey", s.serviceRoleKey)
 	req.Header.Set("Content-Type", contentType)
-	req.Header.Set("Content-Disposition", "attachment")
+	req.Header.Set("Content-Disposition", dispositionForMIME(contentType))
 	req.Header.Set("x-upsert", "false")
 
 	resp, err := s.client.Do(req)
@@ -134,3 +134,13 @@ func (s *SupabaseStorage) Delete(ctx context.Context, objectName string) error {
 	}
 	return nil
 }
+
+func dispositionForMIME(contentType string) string {
+	switch contentType {
+	case "application/pdf", "image/jpeg", "image/png", "image/webp", "image/gif":
+		return "inline"
+	default:
+		return "attachment"
+	}
+}
+
