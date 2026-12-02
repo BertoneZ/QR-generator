@@ -61,12 +61,14 @@ func main() {
 
 	// 3. Capa de middlewares y handlers HTTP
 	rateLimiter := middleware.NewRateLimiter(cfg.RateLimitMax, cfg.RateLimitWindow)
+	healthHandler := handler.NewHealthHandler()
 	qrHandler := handler.NewQRHandler(qrService)
 	uploadHandler := handler.NewUploadHandler(uploadService)
 	dynamicQRHandler := handler.NewDynamicQRHandler(dynamicQRService, cfg.PublicBaseURL)
 
 	// 4. Enrutador principal
 	httpRouter := router.New(router.Params{
+		HealthHandler:    healthHandler,
 		QRHandler:        qrHandler,
 		UploadHandler:    uploadHandler,
 		DynamicQRHandler: dynamicQRHandler,

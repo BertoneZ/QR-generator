@@ -9,6 +9,7 @@ import (
 
 // Params agrupa los controladores y middlewares que componen el enrutador HTTP.
 type Params struct {
+	HealthHandler    *handler.HealthHandler
 	QRHandler        *handler.QRHandler
 	UploadHandler    *handler.UploadHandler
 	DynamicQRHandler *handler.DynamicQRHandler
@@ -24,6 +25,18 @@ func New(p Params) http.Handler {
 	if publicDir == "" {
 		publicDir = "public"
 	}
+	healthHandler := p.HealthHandler
+	if healthHandler == nil {
+		healthHandler = handler.NewHealthHandler()
+	}
+
+	healthRoute := middleware.RequireMethod(
+		http.HandlerFunc(healthHandler.Check),
+		http.MethodGet,
+		http.MethodHead,
+	)
+	mux.Handle("/health", healthRoute)
+	mux.Handle("/api/health", healthRoute)
 
 	mux.Handle("/api/qr", middleware.RequireMethod(
 		http.HandlerFunc(p.QRHandler.Generate),

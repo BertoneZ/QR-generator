@@ -4,6 +4,7 @@ services:
     runtime: go
     buildCommand: go build -o app .
     startCommand: ./app
+    healthCheckPath: /health
     envVars:
       - key: SUPABASE_URL
         sync: false

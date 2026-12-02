@@ -60,6 +60,24 @@ func newTestApp(storageConfigured bool) http.Handler {
 	})
 }
 
+func TestHealthEndpoint(t *testing.T) {
+	app := newTestApp(false)
+
+	getReq := httptest.NewRequest(http.MethodGet, "/health", nil)
+	getResp := httptest.NewRecorder()
+	app.ServeHTTP(getResp, getReq)
+	if getResp.Code != http.StatusOK {
+		t.Fatalf("GET /health status = %d, want %d", getResp.Code, http.StatusOK)
+	}
+
+	headReq := httptest.NewRequest(http.MethodHead, "/health", nil)
+	headResp := httptest.NewRecorder()
+	app.ServeHTTP(headResp, headReq)
+	if headResp.Code != http.StatusOK {
+		t.Fatalf("HEAD /health status = %d, want %d", headResp.Code, http.StatusOK)
+	}
+}
+
 func TestUploadEndpointRequiresPost(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/upload", nil)
 	resp := httptest.NewRecorder()
