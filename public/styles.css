@@ -270,8 +270,8 @@ h2 {
 .saved-urls { max-width: 100%; overflow: hidden; color: #6c6f86; font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
 .saved-urls a { color: var(--purple); text-decoration: none; font-weight: 600; }
 .saved-urls a:hover { text-decoration: underline; }
-.saved-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
-.item-btn { padding: 8px 13px; border: 1px solid #e2e2ee; border-radius: 8px; background: #fff; color: #404359; font-size: 13.5px; font-weight: 600; transition: border-color .15s, color .15s, background .15s; }
+.saved-actions { display: flex; min-width: 0; max-width: 100%; flex: 0 1 auto; flex-wrap: wrap; gap: 8px; }
+.item-btn { display: inline-flex; justify-content: center; align-items: center; padding: 8px 13px; border: 1px solid #e2e2ee; border-radius: 8px; background: #fff; color: #404359; font-size: 13.5px; font-weight: 600; text-align: center; transition: border-color .15s, color .15s, background .15s; }
 .item-btn:hover { border-color: #c5bef5; color: var(--purple); background: #faf9ff; }
 .item-btn.primary { border-color: #d8d3fb; background: #f3f0ff; color: var(--purple); font-weight: 700; }
 .item-btn.danger:hover { border-color: #f1c3c3; background: #fff7f7; color: #b44747; }
@@ -289,23 +289,103 @@ h2 {
 .edit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 15px; }
 .edit-actions .status-message { margin-top: 0; }
 
-.footer { display: flex; justify-content: space-between; margin-top: 26px; color: #85889c; font-size: 13px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 26px; color: #85889c; font-size: 13px; }
 
 :focus-visible { outline: 3px solid rgba(101, 84, 232, .32); outline-offset: 3px; }
 
-@media (max-width: 800px) {
-  .layout { max-width: 560px; padding: 20px 18px 28px; }
-  .intro { margin: 30px 0 22px; }
-  h1 { font-size: clamp(33px, 8.5vw, 44px); letter-spacing: -2px; }
-  .workspace { grid-template-columns: 1fr; gap: 17px; }
-  .editor, .saved-section, .preview-card { padding: 24px 22px 20px; }
+@media (max-width: 820px) {
+  .layout { max-width: 600px; padding: 20px 16px 28px; }
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .topbar-note { font-size: 12px; }
+  .intro { margin: 26px 0 22px; }
+  h1 { font-size: clamp(31px, 8.2vw, 42px); letter-spacing: -1.8px; }
+  .intro > p { font-size: 15px; }
+  .workspace { grid-template-columns: 1fr; gap: 18px; }
+  .editor, .saved-section, .preview-card { padding: 22px 18px 20px; }
   .qr-stage { width: min(72vw, 240px); margin-top: 18px; }
   .import-row { flex-direction: column; }
+  .import-row .compact-button { width: 100%; }
 }
 
-@media (max-width: 400px) {
-  .layout { padding-right: 13px; padding-left: 13px; }
-  .editor, .saved-section, .preview-card { padding-right: 16px; padding-left: 16px; }
-  .type-tab { gap: 4px; padding-right: 5px; padding-left: 5px; font-size: 12.5px; }
-  .footer { font-size: 11.5px; }
+@media (max-width: 640px) {
+  /* Evita auto-zoom molesto en iOS al tocar inputs */
+  .mode-panel input:not([type="checkbox"]),
+  .mode-panel textarea,
+  .mode-panel select,
+  .dynamic-fields input,
+  .import-box input,
+  #update-qr-form input:not([type="file"]) {
+    font-size: 16px;
+  }
+
+  .saved-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .secondary-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Apila cada QR guardado y ordena sus 4 botones en grilla 2x2 cómoda al tacto */
+  .saved-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+  .saved-meta {
+    flex: none;
+    width: 100%;
+  }
+  .saved-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  .item-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+
+  /* Panel de edición adaptable en pantallas angostas */
+  .edit-panel {
+    padding: 16px;
+  }
+  .update-type-switch {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .mini-tab {
+    width: 100%;
+    text-align: center;
+  }
+  .edit-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .edit-actions .compact-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .layout { padding: 16px 12px 24px; }
+  .editor, .saved-section, .preview-card { padding: 18px 15px; border-radius: 15px; }
+  h2 { font-size: 19px; }
+  .section-heading p { font-size: 13.5px; }
+  /* Pestañas principales en grilla 2x2 para que entren cómodas en cualquier celular */
+  .type-tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+  }
+  .type-tab {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .footer { font-size: 12px; }
 }
