@@ -27,31 +27,3 @@ Generador web de códigos QR **estáticos y dinámicos** con backend en Go organ
 └── docs/DECISIONES_DE_DISENO.md    # Documentación arquitectónica y ADRs
 ```
 
-## Requisitos
-
-- Go 1.24 o superior.
-- Un proyecto en Supabase (para persistencia en producción y subida de archivos de hasta 15 MB).
-
-## Configuración de Supabase
-
-1. En **Storage**, crea un bucket llamado `qr-uploads` y márcalo como **público** (o define otro nombre en `SUPABASE_BUCKET`).
-2. En **SQL Editor**, ejecuta el contenido de [`supabase/schema.sql`](./supabase/schema.sql) para crear la tabla `dynamic_qrs` con RLS activado.
-3. Copia la URL del proyecto y la clave **service_role** desde **Project Settings → API** y configúralas en `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`.
-
-## Ejecutar localmente
-
-```powershell
-$env:SUPABASE_URL="https://tu-proyecto.supabase.co"
-$env:SUPABASE_SERVICE_ROLE_KEY="tu-service-role-key"
-$env:SUPABASE_BUCKET="qr-uploads"
-go run .
-```
-
-Abre `http://localhost:3000`.
-*(Si ejecutas `go run .` sin configurar Supabase, los QRs estáticos y los QRs dinámicos de enlaces funcionarán usando memoria temporal para pruebas locales).*
-
-## Ejecutar pruebas
-
-```powershell
-go test ./...
-```
