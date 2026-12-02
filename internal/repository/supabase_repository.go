@@ -232,8 +232,10 @@ func (r *SupabaseQRRepository) Delete(ctx context.Context, slug string) error {
 }
 
 func (r *SupabaseQRRepository) setHeaders(req *http.Request) {
-	req.Header.Set("Authorization", "Bearer "+r.serviceRoleKey)
 	req.Header.Set("apikey", r.serviceRoleKey)
+	if !strings.HasPrefix(r.serviceRoleKey, "sb_") {
+		req.Header.Set("Authorization", "Bearer "+r.serviceRoleKey)
+	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 }

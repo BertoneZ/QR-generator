@@ -81,8 +81,10 @@ func (s *SupabaseStorage) Upload(ctx context.Context, filename string, content [
 	if err != nil {
 		return domain.UploadedFile{}, apperrors.Internal(err)
 	}
-	req.Header.Set("Authorization", "Bearer "+s.serviceRoleKey)
 	req.Header.Set("apikey", s.serviceRoleKey)
+	if !strings.HasPrefix(s.serviceRoleKey, "sb_") {
+		req.Header.Set("Authorization", "Bearer "+s.serviceRoleKey)
+	}
 	req.Header.Set("Content-Type", contentType)
 	req.Header.Set("Content-Disposition", dispositionForMIME(contentType))
 	req.Header.Set("x-upsert", "false")
@@ -117,8 +119,10 @@ func (s *SupabaseStorage) Delete(ctx context.Context, objectName string) error {
 	if err != nil {
 		return apperrors.Internal(err)
 	}
-	req.Header.Set("Authorization", "Bearer "+s.serviceRoleKey)
 	req.Header.Set("apikey", s.serviceRoleKey)
+	if !strings.HasPrefix(s.serviceRoleKey, "sb_") {
+		req.Header.Set("Authorization", "Bearer "+s.serviceRoleKey)
+	}
 
 	resp, err := s.client.Do(req)
 	if err != nil {

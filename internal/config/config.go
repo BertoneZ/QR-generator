@@ -87,10 +87,21 @@ func Load() Config {
 		RateLimitMax:    10,
 		RateLimitWindow: 15 * time.Minute,
 		Supabase: SupabaseConfig{
-			URL:            strings.TrimRight(strings.TrimSpace(os.Getenv("SUPABASE_URL")), "/"),
-			ServiceRoleKey: strings.TrimSpace(os.Getenv("SUPABASE_SERVICE_ROLE_KEY")),
+			URL:            normalizeSupabaseURL(os.Getenv("SUPABASE_URL")),
+			ServiceRoleKey: cleanEnv(os.Getenv("SUPABASE_SERVICE_ROLE_KEY")),
 			Bucket:         bucket,
 			Table:          table,
 		},
 	}
+}
+
+func cleanEnv(val string) string {
+	return strings.Trim(strings.TrimSpace(val), `"'`)
+}
+
+func normalizeSupabaseURL(val string) string {
+	u := strings.TrimRight(cleanEnv(val), "/")
+	u = strings.TrimSuffix(u, "/rest/v1")
+	u = strings.TrimSuffix(u, "/storage/v1")
+	return strings.TrimRight(u, "/")
 }
